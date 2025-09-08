@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Un detalle para ti</title>
+  <style>
+    /* Fuente romántica */
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #fce4ec, #f3e5f5);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #4a4a4a;
+    }
+
+    h1, h2 {
+      font-family: 'Great Vibes', cursive;
+      color: #d63384;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    /* Pantalla inicial */
+    .start-screen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #f8bbd0, #f3e5f5);
+    }
+
+    .start-screen h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      background: #f48fb1;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1.1em;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #ec407a;
+      transform: scale(1.05);
+    }
+
+    /* Carta principal */
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px auto;
+      max-width: 600px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Frases */
+    .phrases {
+      display: grid;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .phrase {
+      background: #fce4ec;
+      border-radius: 15px;
+      padding: 20px;
+      font-size: 1.1em;
+      color: #5c5c5c;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+
+    .phrase.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Frase final */
+    .final {
+      margin-top: 60px;
+      font-size: 1.6em;
+      font-weight: bold;
+      color: #c2185b;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+    .final.show {
+      opacity: 1;
+    }
+
+    /* Corazones flotando */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      color: #f48fb1;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Música */
+    .music-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #f48fb1;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pantalla de inicio -->
+  <div class="start-screen" id="start">
+    <h1>Tengo algo especial para ti…</h1>
+    <button class="btn" onclick="startSurprise()">Descúbrelo</button>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="container" id="main" style="display:none;">
+    <div class="card" id="mainCard">
+      <h2>Gracias por compartir tus días conmigo.</h2>
+    </div>
+
+    <div class="phrases" id="phrases">
+      <div class="phrase">Hace ya un tiempito eres parte fundamental de mis días.</div>
+      <div class="phrase">Eres la única fantasmita que quiero a mi lado.</div>
+      <div class="phrase">He descubierto que las pidañas no solo están en el amazonas.</div>
+      <div class="phrase">Tus mensajes de Buenos días de verdad hacen más felices mis días.</div>
+      <div class="phrase">Si un día no te sientes bien, búscame. Intentaré cambiar eso, o al menos acompañarte en ese momento, pero no te cierres.</div>
+      <div class="phrase">Solo quiero lo mejor para ti (lo mejor para ti soy yo 😏)</div>
+      <div class="phrase">Soy perfecto 😌 hahaha.</div>
+    </div>
+
+    <div class="final" id="final">Te llevo siempre presente, no lo dudes.</div>
+  </div>
+
+  <!-- Música -->
+  <audio id="bg-music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-control" onclick="toggleMusic()">🎵</button>
+
+  <script>
+    function startSurprise() {
+      document.getElementById('start').style.display = 'none';
+      document.getElementById('main').style.display = 'block';
+
+      // Mostrar carta
+      setTimeout(() => {
+        document.getElementById('mainCard').classList.add('show');
+      }, 500);
+
+      // Mostrar frases una por una
+      const phrases = document.querySelectorAll('.phrase');
+      phrases.forEach((p, i) => {
+        setTimeout(() => {
+          p.classList.add('show');
+        }, (i+1) * 1200);
+      });
+
+      // Mostrar frase final
+      setTimeout(() => {
+        document.getElementById('final').classList.add('show');
+      }, (phrases.length + 2) * 1200);
+
+      // Música
+      document.getElementById('bg-music').play();
+
+      // Corazones flotantes
+      setInterval(createHeart, 800);
+    }
+
+    function toggleMusic() {
+      const music = document.getElementById('bg-music');
+      if (music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+  </script>
+</body>
+</html>
